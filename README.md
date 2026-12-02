@@ -112,7 +112,7 @@ La modifica tocca solo `src/modules/CannedMessageModule.cpp` e `src/modules/Cann
 
 | Problema | Soluzione |
 |---|---|
-| `Failed to connect` | Metti il T-Pager in modalità download: tieni premuto il tasto **BOOT** mentre colleghi l'USB (vedi la guida LilyGo del dispositivo), poi riprova. |
+| `Failed to connect` | Di norma non serve nessun tasto: esptool riavvia da solo il T-Pager in modalità download. Se fallisce, scollega e ricollega l'USB e riprova; se continua a fallire, consulta la guida LilyGo del dispositivo per entrare manualmente in modalità download. |
 | `Access denied` / porta occupata | Chiudi la app Meshtastic, il web flasher, monitor seriali e altri programmi che usano la porta. |
 | Nessuna porta COM | Prova un altro cavo USB (deve trasmettere dati) o un'altra porta del PC. |
 | La rotella non cambia canale | Verifica di essere nella schermata di **scrittura** (il messaggio in composizione) e non nella lista dei messaggi predefiniti. Con un solo canale attivo non c'è niente da scorrere. |
@@ -221,7 +221,7 @@ The patch only touches `src/modules/CannedMessageModule.cpp` and `src/modules/Ca
 
 | Problem | Fix |
 |---|---|
-| `Failed to connect` | Put the T-Pager in download mode: hold the **BOOT** button while plugging in USB (see LilyGo's guide for the device), then retry. |
+| `Failed to connect` | Normally no button is needed: esptool resets the T-Pager into download mode by itself. If it fails, unplug and replug USB and retry; if it keeps failing, see LilyGo's guide for the device to enter download mode manually. |
 | `Access denied` / port busy | Close the Meshtastic app, the web flasher, serial monitors and anything else using the port. |
 | No COM port | Try another USB cable (it must carry data) or another USB port. |
 | The wheel doesn't change channel | Make sure you are on the **compose** screen (the message being typed), not the canned-messages list. With a single active channel there is nothing to cycle. |
