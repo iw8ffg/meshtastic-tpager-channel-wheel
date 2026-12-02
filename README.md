@@ -1,18 +1,18 @@
-# Meshtastic T-Pager â€” Channel Wheel
+# Meshtastic T-Pager — Channel Wheel
 
-**[Italiano](#italiano) Â· [English](#english)**
+**[Italiano](#italiano) · [English](#english)**
 
 Modifica al firmware [Meshtastic](https://meshtastic.org) per il **LilyGo T-LoRa Pager** (interfaccia classica): mentre scrivi un messaggio, **giri la rotella e scegli il canale** a cui inviarlo.
 
 A [Meshtastic](https://meshtastic.org) firmware modification for the **LilyGo T-LoRa Pager** (classic UI): while writing a message, **turn the wheel to pick the channel** it goes to.
 
 ```
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚ To: #Squadra (2/4)           187 leftâ”‚  â—„ rotella / wheel: âŸ³ next Â· âŸ² previous
-â”‚                                      â”‚
-â”‚ Arrivo tra 10 minuti_                â”‚
-â”‚                                      â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+┌──────────────────────────────────────┐
+│ To: #Squadra (2/4)           187 left│  ◄ rotella / wheel: ⟳ next · ⟲ previous
+│                                      │
+│ Arrivo tra 10 minuti_                │
+│                                      │
+└──────────────────────────────────────┘
 ```
 
 ---
@@ -21,7 +21,7 @@ A [Meshtastic](https://meshtastic.org) firmware modification for the **LilyGo T-
 
 ### Cosa fa
 
-Nel firmware originale, per cambiare il destinatario di un messaggio bisogna premere **Tab**, scorrere una lista che mescola canali e nodi, e confermare. Con molti nodi in rete Ã¨ lento.
+Nel firmware originale, per cambiare il destinatario di un messaggio bisogna premere **Tab**, scorrere una lista che mescola canali e nodi, e confermare. Con molti nodi in rete è lento.
 
 Con questa modifica, **nella schermata di scrittura del messaggio**:
 
@@ -36,8 +36,8 @@ Con questa modifica, **nella schermata di scrittura del messaggio**:
 - La lista **gira in tondo**: dopo l'ultimo canale torna al primo.
 - I canali **disabilitati vengono saltati**.
 - Se stavi scrivendo un **messaggio diretto** a una persona, il primo scatto della rotella ti porta sul canale.
-- Il testo giÃ  scritto **non si perde** cambiando canale.
-- La modifica Ã¨ attiva **solo sul T-Pager**: gli altri dispositivi non cambiano.
+- Il testo già scritto **non si perde** cambiando canale.
+- La modifica è attiva **solo sul T-Pager**: gli altri dispositivi non cambiano.
 
 ### Requisiti
 
@@ -45,9 +45,9 @@ Con questa modifica, **nella schermata di scrittura del messaggio**:
 - PC **Windows** con cavo USB **dati** (alcuni cavi trasmettono solo la ricarica).
 - Per compilare da sorgente: [Git](https://git-scm.com/download/win) e [Python 3.10+](https://www.python.org/downloads/) nel PATH, circa 6 GB liberi.
 
-### Installazione dal browser (web flasher Meshtastic) â€” consigliata
+### Installazione dal browser (web flasher Meshtastic) — consigliata
 
-Il modo piÃ¹ semplice: niente programmi da installare.
+Il modo più semplice: niente programmi da installare.
 
 1. Scarica dalla pagina [**Releases**](../../releases) il file `firmware-tlora-pager-<versione>-webflasher.zip` (**non scompattarlo**).
 2. **Fai un backup della configurazione** dalla app Meshtastic (canali e chiavi).
@@ -56,17 +56,17 @@ Il modo piÃ¹ semplice: niente programmi da installare.
 5. Nella scelta del firmware, invece di selezionare una versione, clicca l'**icona di caricamento** ("Carica la tua versione di firmware") e seleziona il file `.zip`.
 6. Lascia **disattivata** l'opzione **MUI / Meshtastic UI**: questa modifica riguarda l'interfaccia classica.
 7. Scegli come installare:
-   - **senza** "Cancellare e installare completamente" â†’ **aggiornamento**: canali, chiavi e nome del nodo restano;
-   - **con** "Cancellare e installare completamente" â†’ installazione da zero: **cancella tutta la configurazione**.
+   - **senza** "Cancellare e installare completamente" → **aggiornamento**: canali, chiavi e nome del nodo restano;
+   - **con** "Cancellare e installare completamente" → installazione da zero: **cancella tutta la configurazione**.
 8. Premi **Flash**, scegli la porta del T-Pager nella finestra del browser e attendi la fine.
 
-Lo zip contiene gli stessi file della release, con i nomi che il web flasher si aspetta, piÃ¹ il programma ufficiale Meshtastic per gli aggiornamenti via Bluetooth (`bleota-s3.bin`, da [meshtastic/esp32-unified-ota](https://github.com/meshtastic/esp32-unified-ota)) usato dall'installazione completa.
+Lo zip contiene gli stessi file della release, con i nomi che il web flasher si aspetta, più il programma ufficiale Meshtastic per gli aggiornamenti via Bluetooth (`bleota-s3.bin`, da [meshtastic/esp32-unified-ota](https://github.com/meshtastic/esp32-unified-ota)) usato dall'installazione completa.
 
 ### Installazione da riga di comando (esptool)
 
 1. Scarica dalla pagina [**Releases**](../../releases) il file `firmware-tlora-pager-<versione>.bin`.
 2. **Fai un backup della configurazione** dalla app Meshtastic (canali e chiavi).
-3. Collega il T-Pager al PC e trova la sua porta in **Gestione dispositivi â†’ Porte (COM e LPT)**, per esempio `COM7`.
+3. Collega il T-Pager al PC e trova la sua porta in **Gestione dispositivi → Porte (COM e LPT)**, per esempio `COM7`.
 4. Chiudi la app Meshtastic, il web flasher e ogni programma che usa la porta.
 5. Apri **PowerShell** (non serve come amministratore) e installa esptool, se non lo hai:
    ```powershell
@@ -80,7 +80,7 @@ Lo zip contiene gli stessi file della release, con i nomi che il web flasher si 
 
 Questo metodo scrive solo il programma (indirizzo `0x10000`): **canali, chiavi e nome del nodo restano intatti**.
 
-> **Installazione completa.** Se il tuo T-Pager ha un firmware molto piÃ¹ vecchio, o vuoi ripartire da zero, usa `firmware-tlora-pager-<versione>.factory.bin` all'indirizzo `0x0` e `littlefs-tlora-pager-<versione>.bin` all'indirizzo `0xc90000`. **Cancella tutta la configurazione.**
+> **Installazione completa.** Se il tuo T-Pager ha un firmware molto più vecchio, o vuoi ripartire da zero, usa `firmware-tlora-pager-<versione>.factory.bin` all'indirizzo `0x0` e `littlefs-tlora-pager-<versione>.bin` all'indirizzo `0xc90000`. **Cancella tutta la configurazione.**
 > ```powershell
 > python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.1f77961.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.1f77961.bin
 > ```
@@ -103,19 +103,19 @@ powershell -ExecutionPolicy Bypass -File .\scripts\flash.ps1 -Port COM7
 
 (aggiungi `-Factory` per l'installazione completa, che cancella la configurazione).
 
-**Tempi:** la **prima** compilazione puÃ² richiedere **45â€“60 minuti**, perchÃ© scarica la toolchain ESP32 (~1,5 GB) e compila le librerie ESP-IDF. Le successive richiedono pochi minuti.
+**Tempi:** la **prima** compilazione può richiedere **45–60 minuti**, perché scarica la toolchain ESP32 (~1,5 GB) e compila le librerie ESP-IDF. Le successive richiedono pochi minuti.
 
-**Note importanti per Windows** (lo script se ne occupa giÃ ):
+**Note importanti per Windows** (lo script se ne occupa già):
 
 - Usa **PowerShell** o il Prompt dei comandi, **non Git Bash**: la build ESP-IDF si rifiuta di girare in ambienti MSYS/MinGW (`MSys/Mingw is not supported`).
-- La toolchain contiene percorsi piÃ¹ lunghi di 260 caratteri. Lo script usa la cartella corta `C:\p` per PlatformIO (`-PioDir` per cambiarla). In alternativa abilita i percorsi lunghi di Windows (`LongPathsEnabled`).
-- Lo script fissa PlatformIO alla versione **6.2.0**, anche nell'ambiente Python interno della piattaforma ESP32 (`C:\p\penv`): la versione `6.2.0.post1` viene rifiutata dal controllo di compatibilitÃ  della piattaforma.
+- La toolchain contiene percorsi più lunghi di 260 caratteri. Lo script usa la cartella corta `C:\p` per PlatformIO (`-PioDir` per cambiarla). In alternativa abilita i percorsi lunghi di Windows (`LongPathsEnabled`).
+- Lo script fissa PlatformIO alla versione **6.2.0**, anche nell'ambiente Python interno della piattaforma ESP32 (`C:\p\penv`): la versione `6.2.0.post1` viene rifiutata dal controllo di compatibilità della piattaforma.
 
 Per compilare un'altra versione di Meshtastic: `.\scripts\build.ps1 -Ref <commit-o-tag>`. Se la modifica non si applica, lo script lo segnala.
 
 ### Applicare la modifica a mano
 
-Se hai giÃ  il sorgente di Meshtastic:
+Se hai già il sorgente di Meshtastic:
 
 ```bash
 cd firmware
@@ -129,17 +129,17 @@ La modifica tocca solo `src/modules/CannedMessageModule.cpp` e `src/modules/Cann
 
 | Problema | Soluzione |
 |---|---|
-| `Failed to connect` | Di norma non serve nessun tasto: esptool riavvia da solo il T-Pager in modalitÃ  download. Se fallisce, scollega e ricollega l'USB e riprova; se continua a fallire, consulta la guida LilyGo del dispositivo per entrare manualmente in modalitÃ  download. |
+| `Failed to connect` | Di norma non serve nessun tasto: esptool riavvia da solo il T-Pager in modalità download. Se fallisce, scollega e ricollega l'USB e riprova; se continua a fallire, consulta la guida LilyGo del dispositivo per entrare manualmente in modalità download. |
 | `Access denied` / porta occupata | Chiudi la app Meshtastic, il web flasher, monitor seriali e altri programmi che usano la porta. |
 | Nessuna porta COM | Prova un altro cavo USB (deve trasmettere dati) o un'altra porta del PC. |
-| La rotella non cambia canale | Verifica di essere nella schermata di **scrittura** (il messaggio in composizione) e non nella lista dei messaggi predefiniti. Con un solo canale attivo non c'Ã¨ niente da scorrere. |
-| Dopo un aggiornamento ufficiale la funzione sparisce | Ãˆ normale: il firmware ufficiale non contiene la modifica. Reinstalla quello di questo repository. |
+| La rotella non cambia canale | Verifica di essere nella schermata di **scrittura** (il messaggio in composizione) e non nella lista dei messaggi predefiniti. Con un solo canale attivo non c'è niente da scorrere. |
+| Dopo un aggiornamento ufficiale la funzione sparisce | È normale: il firmware ufficiale non contiene la modifica. Reinstalla quello di questo repository. |
 
 ### Licenza
 
-Meshtastic Ã¨ distribuito con licenza **GPL-3.0**; questa modifica e i firmware compilati sono distribuiti con la stessa licenza (vedi [LICENSE](LICENSE)). Il sorgente corrispondente Ã¨ il firmware ufficiale al commit [`1f77961`](https://github.com/meshtastic/firmware/commit/1f7796173bd67a706ff630533d43a6ef3dc5ee27) piÃ¹ la patch in `patches/`.
+Meshtastic è distribuito con licenza **GPL-3.0**; questa modifica e i firmware compilati sono distribuiti con la stessa licenza (vedi [LICENSE](LICENSE)). Il sorgente corrispondente è il firmware ufficiale al commit [`1f77961`](https://github.com/meshtastic/firmware/commit/1f7796173bd67a706ff630533d43a6ef3dc5ee27) più la patch in `patches/`.
 
-Progetto non ufficiale, non affiliato a Meshtastic LLC nÃ© a LilyGo. Usalo a tuo rischio.
+Progetto non ufficiale, non affiliato a Meshtastic LLC né a LilyGo. Usalo a tuo rischio.
 
 ---
 
@@ -171,7 +171,7 @@ With this modification, **on the message compose screen**:
 - A **Windows** PC and a USB **data** cable (some cables only charge).
 - To build from source: [Git](https://git-scm.com/download/win) and [Python 3.10+](https://www.python.org/downloads/) on PATH, about 6 GB free.
 
-### Install from the browser (Meshtastic web flasher) â€” recommended
+### Install from the browser (Meshtastic web flasher) — recommended
 
 The easiest way: nothing to install.
 
@@ -182,8 +182,8 @@ The easiest way: nothing to install.
 5. In the firmware selection, instead of choosing a version, click the **upload icon** ("Upload your own firmware release zip or bin") and select the `.zip` file.
 6. Leave the **MUI / Meshtastic UI** option **off**: this modification is for the classic UI.
 7. Choose how to install:
-   - **without** "Full Erase and Install" â†’ **update**: channels, keys and node name are kept;
-   - **with** "Full Erase and Install" â†’ clean install: **erases the whole configuration**.
+   - **without** "Full Erase and Install" → **update**: channels, keys and node name are kept;
+   - **with** "Full Erase and Install" → clean install: **erases the whole configuration**.
 8. Press **Flash**, pick the T-Pager's port in the browser dialog and wait until it finishes.
 
 The zip holds the same files as the release, named the way the web flasher expects, plus the official Meshtastic Bluetooth OTA loader (`bleota-s3.bin`, from [meshtastic/esp32-unified-ota](https://github.com/meshtastic/esp32-unified-ota)) used by the full install.
@@ -192,7 +192,7 @@ The zip holds the same files as the release, named the way the web flasher expec
 
 1. Download `firmware-tlora-pager-<version>.bin` from the [**Releases**](../../releases) page.
 2. **Back up your configuration** from the Meshtastic app (channels and keys).
-3. Connect the T-Pager and find its port in **Device Manager â†’ Ports (COM & LPT)**, e.g. `COM7`.
+3. Connect the T-Pager and find its port in **Device Manager → Ports (COM & LPT)**, e.g. `COM7`.
 4. Close the Meshtastic app, the web flasher and anything else using the port.
 5. Open **PowerShell** (administrator rights are not needed) and install esptool if you don't have it:
    ```powershell
@@ -229,7 +229,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\flash.ps1 -Port COM7
 
 (add `-Factory` for a full install, which erases the configuration).
 
-**Timing:** the **first** build can take **45â€“60 minutes**: it downloads the ESP32 toolchain (~1.5 GB) and compiles the ESP-IDF libraries. Later builds take a few minutes.
+**Timing:** the **first** build can take **45–60 minutes**: it downloads the ESP32 toolchain (~1.5 GB) and compiles the ESP-IDF libraries. Later builds take a few minutes.
 
 **Windows notes** (the script already handles them):
 
