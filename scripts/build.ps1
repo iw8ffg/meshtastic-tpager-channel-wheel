@@ -92,8 +92,33 @@ try {
     # --- Output ------------------------------------------------------------
     New-Item -ItemType Directory -Force $out | Out-Null
     Copy-Item (Join-Path $src '.pio\build\tlora-pager\*.bin') $out -Force
+
+    # --- Zip for the Meshtastic web flasher (flasher.meshtastic.org) --------
+    # For an uploaded zip the flasher looks files up by their legacy names:
+    #   firmware-<board>-<ver>.bin         full image, written at 0x0 (full install)
+    #   firmware-<board>-<ver>-update.bin  application only, at 0x10000 (update)
+    #   bleota-s3.bin                      OTA loader for the second app partition
+    #   littlefs-<board>-<ver>.bin         file system
+    # The OTA loader is not built here: it is the official Meshtastic one.
+    $factory = Get-ChildItem $out -Filter 'firmware-tlora-pager-*.factory.bin' | Select-Object -First 1
+    if ($factory) {
+        $ver = $factory.Name -replace '^firmware-tlora-pager-', '' -replace '\.factory\.bin$', ''
+        $stage = Join-Path $WorkDir 'webflasher'
+        Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
+        New-Item -ItemType Directory -Force $stage | Out-Null
+        Copy-Item $factory.FullName (Join-Path $stage "firmware-tlora-pager-$ver.bin")
+        Copy-Item (Join-Path $out "firmware-tlora-pager-$ver.bin") (Join-Path $stage "firmware-tlora-pager-$ver-update.bin")
+        Copy-Item (Join-Path $out "littlefs-tlora-pager-$ver.bin") $stage
+        Invoke-WebRequest -UseBasicParsing -OutFile (Join-Path $stage 'bleota-s3.bin') `
+            'https://github.com/meshtastic/esp32-unified-ota/releases/latest/download/mt-esp32s3-ota.bin'
+        $zip = Join-Path $out "firmware-tlora-pager-$ver-webflasher.zip"
+        Remove-Item $zip -ErrorAction SilentlyContinue
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        [IO.Compression.ZipFile]::CreateFromDirectory($stage, $zip)
+    }
+
     Write-Host "Done. Firmware files are in: $out"
-    Get-ChildItem $out -Filter *.bin | Select-Object Name, Length | Format-Table -AutoSize
+    Get-ChildItem $out -Include *.bin, *.zip -Recurse | Select-Object Name, Length | Format-Table -AutoSize
 } finally {
     Pop-Location
 }
