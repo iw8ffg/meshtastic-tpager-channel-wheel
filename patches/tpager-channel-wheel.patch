@@ -54,7 +54,7 @@ index 7dec6adec..3c36624fb 100644
  void drawStringWithEmotes(OLEDDisplay *display, int x, int y, const std::string &line, const Emote *emotes, int emoteCount);
  
 diff --git a/src/modules/CannedMessageModule.cpp b/src/modules/CannedMessageModule.cpp
-index 74842a2d5..def2551e5 100644
+index 74842a2d5..69f2d44e4 100644
 --- a/src/modules/CannedMessageModule.cpp
 +++ b/src/modules/CannedMessageModule.cpp
 @@ -247,6 +247,45 @@ static bool sendsAsPki(NodeNum dest)
@@ -165,7 +165,7 @@ index 74842a2d5..def2551e5 100644
      graphics::UIRenderer::drawStringWithEmotes(display, headerX, headerY, truncatedHeader, FONT_HEIGHT_SMALL, 1, false);
  }
  
-@@ -989,6 +1066,18 @@ bool CannedMessageModule::handleFreeTextInput(const InputEvent *event)
+@@ -989,6 +1066,19 @@ bool CannedMessageModule::handleFreeTextInput(const InputEvent *event)
          return true;
      }
  
@@ -175,6 +175,7 @@ index 74842a2d5..def2551e5 100644
 +    if (event->inputEvent == INPUT_BROKER_USER_PRESS || event->inputEvent == INPUT_BROKER_DOWN ||
 +        event->inputEvent == INPUT_BROKER_ALT_PRESS || event->inputEvent == INPUT_BROKER_UP) {
 +        lastTouchMillis = millis();
++        payload = 0; // or the wake-up scheduled by the last key would apply it again
 +        const bool next = (event->inputEvent == INPUT_BROKER_USER_PRESS || event->inputEvent == INPUT_BROKER_DOWN);
 +        cycleFreetextChannel(next ? 1 : -1);
 +        return true;
