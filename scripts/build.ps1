@@ -22,7 +22,7 @@
     Where the firmware source is cloned. Default: .\work next to this repository.
 #>
 param(
-    [string]$Ref = 'bbd48f730296a0c8775ac8b2286463048444c2c9',
+    [string]$Ref = '68d12abc15912b95486513b55f78ff4e8798431f',
     [string]$PioDir = 'C:\p',
     [string]$WorkDir = (Join-Path (Split-Path $PSScriptRoot -Parent) 'work')
 )

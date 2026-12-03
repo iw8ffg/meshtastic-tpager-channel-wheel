@@ -76,7 +76,7 @@ Lo zip contiene gli stessi file della release, con i nomi che il web flasher si 
    ```
 6. Scrivi il firmware (sostituisci `COM7` e il percorso del file):
    ```powershell
-   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.690afbc.bin"
+   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.810d004.bin"
    ```
 7. Al termine compare `Hash of data verified.` e il T-Pager si riavvia da solo.
 
@@ -84,7 +84,7 @@ Questo metodo scrive solo il programma (indirizzo `0x10000`): **canali, chiavi e
 
 > **Installazione completa.** Se il tuo T-Pager ha un firmware molto più vecchio, o vuoi ripartire da zero, usa `firmware-tlora-pager-<versione>.factory.bin` all'indirizzo `0x0` e `littlefs-tlora-pager-<versione>.bin` all'indirizzo `0xc90000`. **Cancella tutta la configurazione.**
 > ```powershell
-> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.690afbc.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.690afbc.bin
+> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.810d004.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.810d004.bin
 > ```
 
 ### Compilare da sorgente
@@ -139,7 +139,7 @@ La modifica tocca solo `src/modules/CannedMessageModule.cpp/.h` (cambio canale) 
 
 ### Licenza
 
-Meshtastic è distribuito con licenza **GPL-3.0**; questa modifica e i firmware compilati sono distribuiti con la stessa licenza (vedi [LICENSE](LICENSE)). Il sorgente corrispondente è il firmware ufficiale al commit [`bbd48f7`](https://github.com/meshtastic/firmware/commit/bbd48f730296a0c8775ac8b2286463048444c2c9) più la patch in `patches/`.
+Meshtastic è distribuito con licenza **GPL-3.0**; questa modifica e i firmware compilati sono distribuiti con la stessa licenza (vedi [LICENSE](LICENSE)). Il sorgente corrispondente è il firmware ufficiale al commit [`68d12ab`](https://github.com/meshtastic/firmware/commit/68d12abc15912b95486513b55f78ff4e8798431f) più la patch in `patches/`.
 
 Progetto non ufficiale, non affiliato a Meshtastic LLC né a LilyGo. Usalo a tuo rischio.
 
@@ -204,7 +204,7 @@ The zip holds the same files as the release, named the way the web flasher expec
    ```
 6. Write the firmware (replace `COM7` and the file path):
    ```powershell
-   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.690afbc.bin"
+   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.810d004.bin"
    ```
 7. It ends with `Hash of data verified.` and the T-Pager restarts by itself.
 
@@ -212,7 +212,7 @@ This writes only the application (address `0x10000`): **channels, keys and node 
 
 > **Full install.** If your T-Pager runs a much older firmware, or you want a clean start, write `firmware-tlora-pager-<version>.factory.bin` at `0x0` and `littlefs-tlora-pager-<version>.bin` at `0xc90000`. **This erases the whole configuration.**
 > ```powershell
-> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.690afbc.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.690afbc.bin
+> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.810d004.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.810d004.bin
 > ```
 
 ### Build from source
@@ -267,6 +267,6 @@ The patch only touches `src/modules/CannedMessageModule.cpp/.h` (channel switchi
 
 ### License
 
-Meshtastic is licensed under **GPL-3.0**; this modification and the prebuilt firmware are distributed under the same license (see [LICENSE](LICENSE)). The corresponding source is the official firmware at commit [`bbd48f7`](https://github.com/meshtastic/firmware/commit/bbd48f730296a0c8775ac8b2286463048444c2c9) plus the patch in `patches/`.
+Meshtastic is licensed under **GPL-3.0**; this modification and the prebuilt firmware are distributed under the same license (see [LICENSE](LICENSE)). The corresponding source is the official firmware at commit [`68d12ab`](https://github.com/meshtastic/firmware/commit/68d12abc15912b95486513b55f78ff4e8798431f) plus the patch in `patches/`.
 
 Unofficial project, not affiliated with Meshtastic LLC or LilyGo. Use at your own risk.
