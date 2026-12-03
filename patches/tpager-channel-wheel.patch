@@ -54,7 +54,7 @@ index 7dec6adec..3c36624fb 100644
  void drawStringWithEmotes(OLEDDisplay *display, int x, int y, const std::string &line, const Emote *emotes, int emoteCount);
  
 diff --git a/src/modules/CannedMessageModule.cpp b/src/modules/CannedMessageModule.cpp
-index 995c2d88a..2d06edf9f 100644
+index 995c2d88a..23426b34b 100644
 --- a/src/modules/CannedMessageModule.cpp
 +++ b/src/modules/CannedMessageModule.cpp
 @@ -247,6 +247,45 @@ static bool sendsAsPki(NodeNum dest)
@@ -131,7 +131,7 @@ index 995c2d88a..2d06edf9f 100644
      } else {
          snprintf(header, sizeof(header), "To: @%s", getNodeName(this->dest));
      }
-@@ -323,9 +379,22 @@ void CannedMessageModule::drawHeader(OLEDDisplay *display, int16_t x, int16_t y,
+@@ -323,9 +379,23 @@ void CannedMessageModule::drawHeader(OLEDDisplay *display, int16_t x, int16_t y,
      // First row of text: inset horizontally by the header L/R margin and pushed down by the header margin
      const int headerX = x + BASEUI_HEADER_LR_MARGIN;
      const int headerY = y + BASEUI_HEADER_MARGIN;
@@ -146,9 +146,10 @@ index 995c2d88a..2d06edf9f 100644
 +        snprintf(counter, sizeof(counter), "%u left", used < maxFreetextBytes() ? maxFreetextBytes() - used : 0);
 +        maxWidth = std::max(0, maxWidth - display->getStringWidth(counter) - display->getStringWidth(" "));
 +    }
-+    // The name is shortened first so the position and unread count stay visible
++    // The name is shortened first so the position and unread count stay visible; the suffix goes only when
++    // not even the start of a name ("To: #Lo...") fits beside it
 +    const int suffixWidth = suffix[0] ? display->getStringWidth(suffix) : 0;
-+    if (suffixWidth > maxWidth / 2)
++    if (suffixWidth > 0 && maxWidth - suffixWidth < display->getStringWidth("To: #Lo..."))
 +        suffix[0] = '\0';
 +    char truncatedHeader[128];
 +    graphics::UIRenderer::truncateStringWithEmotes(display, header, truncatedHeader, sizeof(truncatedHeader) - sizeof(suffix),
@@ -157,7 +158,7 @@ index 995c2d88a..2d06edf9f 100644
      graphics::UIRenderer::drawStringWithEmotes(display, headerX, headerY, truncatedHeader, FONT_HEIGHT_SMALL, 1, false);
  }
  
-@@ -978,6 +1047,18 @@ bool CannedMessageModule::handleFreeTextInput(const InputEvent *event)
+@@ -978,6 +1048,18 @@ bool CannedMessageModule::handleFreeTextInput(const InputEvent *event)
          return true;
      }
  
