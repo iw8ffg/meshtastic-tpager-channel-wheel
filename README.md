@@ -39,6 +39,7 @@ Con questa modifica, **nella schermata di scrittura del messaggio**:
 - I canali **disabilitati vengono saltati**.
 - Se stavi scrivendo un **messaggio diretto** a una persona, il primo scatto della rotella ti porta sul canale.
 - Il testo già scritto **non si perde** cambiando canale.
+- Include anche una correzione al firmware Meshtastic di sviluppo: senza fix GPS né app collegata, il numero dei **nodi online** restava sempre a 0 anche ricevendo nodi ([proposta a Meshtastic](https://github.com/meshtastic/firmware/pull/12593)).
 - Funziona anche sugli altri dispositivi Meshtastic con tastiera fisica e interfaccia classica: rotella, trackball (es. **T-Deck**) o frecce su/giù della tastiera (es. CardKB). Le release qui contengono però solo il firmware per il T-Pager, l'unico provato sul dispositivo vero; per gli altri si compila dal sorgente.
 
 ### Requisiti
@@ -76,7 +77,7 @@ Lo zip contiene gli stessi file della release, con i nomi che il web flasher si 
    ```
 6. Scrivi il firmware (sostituisci `COM7` e il percorso del file):
    ```powershell
-   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.aeb8fe1.bin"
+   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.9c1ccc2.bin"
    ```
 7. Al termine compare `Hash of data verified.` e il T-Pager si riavvia da solo.
 
@@ -84,7 +85,7 @@ Questo metodo scrive solo il programma (indirizzo `0x10000`): **canali, chiavi e
 
 > **Installazione completa.** Se il tuo T-Pager ha un firmware molto più vecchio, o vuoi ripartire da zero, usa `firmware-tlora-pager-<versione>.factory.bin` all'indirizzo `0x0` e `littlefs-tlora-pager-<versione>.bin` all'indirizzo `0xc90000`. **Cancella tutta la configurazione.**
 > ```powershell
-> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.aeb8fe1.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.aeb8fe1.bin
+> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.9c1ccc2.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.9c1ccc2.bin
 > ```
 
 ### Compilare da sorgente
@@ -125,7 +126,7 @@ git apply /percorso/patches/tpager-channel-wheel.patch
 pio run -e tlora-pager
 ```
 
-La modifica tocca solo `src/modules/CannedMessageModule.cpp/.h` (cambio canale) e `src/graphics/draw/MessageRenderer.cpp/.h` (conteggio dei non letti). Per un altro dispositivo sostituisci `tlora-pager` con il suo ambiente, per esempio `t-deck`.
+La modifica tocca solo `src/modules/CannedMessageModule.cpp/.h` (cambio canale) e `src/graphics/draw/MessageRenderer.cpp/.h` (conteggio dei non letti) e `src/mesh/NodeDB.cpp` (correzione del conteggio dei nodi online). Per un altro dispositivo sostituisci `tlora-pager` con il suo ambiente, per esempio `t-deck`.
 
 ### Risoluzione problemi
 
@@ -167,6 +168,7 @@ With this modification, **on the message compose screen**:
 - **Disabled channels are skipped**.
 - If you were writing a **direct message**, the first click of the wheel moves you to a channel.
 - Text already typed **is kept** when you change channel.
+- Also includes a fix to the Meshtastic development firmware: without a GPS fix or a connected app, the **online node** count stayed at 0 even while receiving nodes ([proposed to Meshtastic](https://github.com/meshtastic/firmware/pull/12593)).
 - It also works on other Meshtastic devices with a physical keyboard and the classic UI: wheel, trackball (e.g. **T-Deck**) or keyboard up/down arrows (e.g. CardKB). The releases here only ship T-Pager firmware, the only device tested on real hardware; for the others, build from source.
 
 ### Requirements
@@ -204,7 +206,7 @@ The zip holds the same files as the release, named the way the web flasher expec
    ```
 6. Write the firmware (replace `COM7` and the file path):
    ```powershell
-   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.aeb8fe1.bin"
+   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.9c1ccc2.bin"
    ```
 7. It ends with `Hash of data verified.` and the T-Pager restarts by itself.
 
@@ -212,7 +214,7 @@ This writes only the application (address `0x10000`): **channels, keys and node 
 
 > **Full install.** If your T-Pager runs a much older firmware, or you want a clean start, write `firmware-tlora-pager-<version>.factory.bin` at `0x0` and `littlefs-tlora-pager-<version>.bin` at `0xc90000`. **This erases the whole configuration.**
 > ```powershell
-> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.aeb8fe1.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.aeb8fe1.bin
+> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.9c1ccc2.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.9c1ccc2.bin
 > ```
 
 ### Build from source
@@ -253,7 +255,7 @@ git apply /path/to/patches/tpager-channel-wheel.patch
 pio run -e tlora-pager
 ```
 
-The patch only touches `src/modules/CannedMessageModule.cpp/.h` (channel switching) and `src/graphics/draw/MessageRenderer.cpp/.h` (unread count). For another device, replace `tlora-pager` with its environment, e.g. `t-deck`.
+The patch only touches `src/modules/CannedMessageModule.cpp/.h` (channel switching) and `src/graphics/draw/MessageRenderer.cpp/.h` (unread count) and `src/mesh/NodeDB.cpp` (online node count fix). For another device, replace `tlora-pager` with its environment, e.g. `t-deck`.
 
 ### Troubleshooting
 
