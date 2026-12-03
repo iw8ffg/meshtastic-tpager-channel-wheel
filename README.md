@@ -8,7 +8,7 @@ A [Meshtastic](https://meshtastic.org) firmware modification for the **LilyGo T-
 
 ```
 ┌──────────────────────────────────────┐
-│ To: #Squadra (2/4)           187 left│  ◄ rotella / wheel: ⟳ next · ⟲ previous
+│ To: #Squadra (2/4) 3 new     187 left│  ◄ rotella / wheel: ⟳ next · ⟲ previous
 │                                      │
 │ Arrivo tra 10 minuti_                │
 │                                      │
@@ -30,14 +30,16 @@ Con questa modifica, **nella schermata di scrittura del messaggio**:
 | Rotella in senso **orario** | passa al canale **successivo** |
 | Rotella in senso **antiorario** | torna al canale **precedente** |
 | **Pressione** della rotella | invia il messaggio sul canale mostrato (come prima) |
+| Frecce **su/giù** o trackball (T-Deck e tastiere) | canale precedente / successivo |
 | **Tab** | apre la lista completa canali + nodi, per i messaggi diretti (come prima) |
 
 - In alto vedi sempre il destinatario e la posizione nella lista: `To: #Squadra (2/4)`.
+- Se nel canale mostrato ci sono **messaggi non letti**, compare anche il loro numero: `To: #Squadra (2/4) 3 new`. Il conteggio si azzera quando apri la conversazione del canale (o la vista con tutti i messaggi); i canali silenziati non vengono contati.
 - La lista **gira in tondo**: dopo l'ultimo canale torna al primo.
 - I canali **disabilitati vengono saltati**.
 - Se stavi scrivendo un **messaggio diretto** a una persona, il primo scatto della rotella ti porta sul canale.
 - Il testo già scritto **non si perde** cambiando canale.
-- La modifica è attiva **solo sul T-Pager**: gli altri dispositivi non cambiano.
+- Funziona anche sugli altri dispositivi Meshtastic con tastiera fisica e interfaccia classica: rotella, trackball (es. **T-Deck**) o frecce su/giù della tastiera (es. CardKB). Le release qui contengono però solo il firmware per il T-Pager, l'unico provato sul dispositivo vero; per gli altri si compila dal sorgente.
 
 ### Requisiti
 
@@ -74,7 +76,7 @@ Lo zip contiene gli stessi file della release, con i nomi che il web flasher si 
    ```
 6. Scrivi il firmware (sostituisci `COM7` e il percorso del file):
    ```powershell
-   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.1f77961.bin"
+   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.bbd48f7.bin"
    ```
 7. Al termine compare `Hash of data verified.` e il T-Pager si riavvia da solo.
 
@@ -82,7 +84,7 @@ Questo metodo scrive solo il programma (indirizzo `0x10000`): **canali, chiavi e
 
 > **Installazione completa.** Se il tuo T-Pager ha un firmware molto più vecchio, o vuoi ripartire da zero, usa `firmware-tlora-pager-<versione>.factory.bin` all'indirizzo `0x0` e `littlefs-tlora-pager-<versione>.bin` all'indirizzo `0xc90000`. **Cancella tutta la configurazione.**
 > ```powershell
-> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.1f77961.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.1f77961.bin
+> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.bbd48f7.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.bbd48f7.bin
 > ```
 
 ### Compilare da sorgente
@@ -123,7 +125,7 @@ git apply /percorso/patches/tpager-channel-wheel.patch
 pio run -e tlora-pager
 ```
 
-La modifica tocca solo `src/modules/CannedMessageModule.cpp` e `src/modules/CannedMessageModule.h`, tutta racchiusa in `#if defined(T_LORA_PAGER)` dove cambia il comportamento.
+La modifica tocca solo `src/modules/CannedMessageModule.cpp/.h` (cambio canale) e `src/graphics/draw/MessageRenderer.cpp/.h` (conteggio dei non letti). Per un altro dispositivo sostituisci `tlora-pager` con il suo ambiente, per esempio `t-deck`.
 
 ### Risoluzione problemi
 
@@ -137,7 +139,7 @@ La modifica tocca solo `src/modules/CannedMessageModule.cpp` e `src/modules/Cann
 
 ### Licenza
 
-Meshtastic è distribuito con licenza **GPL-3.0**; questa modifica e i firmware compilati sono distribuiti con la stessa licenza (vedi [LICENSE](LICENSE)). Il sorgente corrispondente è il firmware ufficiale al commit [`1f77961`](https://github.com/meshtastic/firmware/commit/1f7796173bd67a706ff630533d43a6ef3dc5ee27) più la patch in `patches/`.
+Meshtastic è distribuito con licenza **GPL-3.0**; questa modifica e i firmware compilati sono distribuiti con la stessa licenza (vedi [LICENSE](LICENSE)). Il sorgente corrispondente è il firmware ufficiale al commit [`bbd48f7`](https://github.com/meshtastic/firmware/commit/bbd48f730296a0c8775ac8b2286463048444c2c9) più la patch in `patches/`.
 
 Progetto non ufficiale, non affiliato a Meshtastic LLC né a LilyGo. Usalo a tuo rischio.
 
@@ -156,14 +158,16 @@ With this modification, **on the message compose screen**:
 | Turn the wheel **clockwise** | **next** channel |
 | Turn the wheel **counter-clockwise** | **previous** channel |
 | **Press** the wheel | send the message on the channel shown (unchanged) |
+| **Up/down** arrows or trackball (T-Deck and keyboards) | previous / next channel |
 | **Tab** | opens the full channels + nodes list, for direct messages (unchanged) |
 
 - The header always shows the destination and its position: `To: #Team (2/4)`.
+- When the channel shown has **unread messages**, their count appears too: `To: #Team (2/4) 3 new`. It resets when you open that channel's conversation (or the all-messages view); muted channels are not counted.
 - The list **wraps around**: after the last channel comes the first.
 - **Disabled channels are skipped**.
 - If you were writing a **direct message**, the first click of the wheel moves you to a channel.
 - Text already typed **is kept** when you change channel.
-- The change applies **only to the T-Pager**: other devices behave as before.
+- It also works on other Meshtastic devices with a physical keyboard and the classic UI: wheel, trackball (e.g. **T-Deck**) or keyboard up/down arrows (e.g. CardKB). The releases here only ship T-Pager firmware, the only device tested on real hardware; for the others, build from source.
 
 ### Requirements
 
@@ -200,7 +204,7 @@ The zip holds the same files as the release, named the way the web flasher expec
    ```
 6. Write the firmware (replace `COM7` and the file path):
    ```powershell
-   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.1f77961.bin"
+   python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x10000 "$HOME\Downloads\firmware-tlora-pager-2.8.4.bbd48f7.bin"
    ```
 7. It ends with `Hash of data verified.` and the T-Pager restarts by itself.
 
@@ -208,7 +212,7 @@ This writes only the application (address `0x10000`): **channels, keys and node 
 
 > **Full install.** If your T-Pager runs a much older firmware, or you want a clean start, write `firmware-tlora-pager-<version>.factory.bin` at `0x0` and `littlefs-tlora-pager-<version>.bin` at `0xc90000`. **This erases the whole configuration.**
 > ```powershell
-> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.1f77961.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.1f77961.bin
+> python -m esptool --chip esp32s3 --port COM7 --baud 921600 write_flash 0x0 firmware-tlora-pager-2.8.4.bbd48f7.factory.bin 0xc90000 littlefs-tlora-pager-2.8.4.bbd48f7.bin
 > ```
 
 ### Build from source
@@ -249,7 +253,7 @@ git apply /path/to/patches/tpager-channel-wheel.patch
 pio run -e tlora-pager
 ```
 
-The patch only touches `src/modules/CannedMessageModule.cpp` and `src/modules/CannedMessageModule.h`; every behaviour change is inside `#if defined(T_LORA_PAGER)`.
+The patch only touches `src/modules/CannedMessageModule.cpp/.h` (channel switching) and `src/graphics/draw/MessageRenderer.cpp/.h` (unread count). For another device, replace `tlora-pager` with its environment, e.g. `t-deck`.
 
 ### Troubleshooting
 
@@ -263,6 +267,6 @@ The patch only touches `src/modules/CannedMessageModule.cpp` and `src/modules/Ca
 
 ### License
 
-Meshtastic is licensed under **GPL-3.0**; this modification and the prebuilt firmware are distributed under the same license (see [LICENSE](LICENSE)). The corresponding source is the official firmware at commit [`1f77961`](https://github.com/meshtastic/firmware/commit/1f7796173bd67a706ff630533d43a6ef3dc5ee27) plus the patch in `patches/`.
+Meshtastic is licensed under **GPL-3.0**; this modification and the prebuilt firmware are distributed under the same license (see [LICENSE](LICENSE)). The corresponding source is the official firmware at commit [`bbd48f7`](https://github.com/meshtastic/firmware/commit/bbd48f730296a0c8775ac8b2286463048444c2c9) plus the patch in `patches/`.
 
 Unofficial project, not affiliated with Meshtastic LLC or LilyGo. Use at your own risk.
